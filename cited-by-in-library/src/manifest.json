@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Cited By in My Library",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shows which papers in your Zotero library cite the paper you are reading.",
   "author": "Amr A. Abbas",
   "homepage_url": "https://github.com/Amr9494/zotero-tools",

@@ -3,8 +3,8 @@
     "cited-by-in-library@amr.local": {
       "updates": [
         {
-          "version": "1.0.0",
-          "update_link": "https://github.com/Amr9494/zotero-tools/raw/main/cited-by-in-library/dist/cited-by-in-library-1.0.0.xpi",
+          "version": "1.0.1",
+          "update_link": "https://github.com/Amr9494/zotero-tools/raw/main/cited-by-in-library/dist/cited-by-in-library-1.0.1.xpi",
           "applications": {
             "zotero": {
               "strict_min_version": "6.999"

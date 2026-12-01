@@ -7,7 +7,7 @@ Small tools that make reading papers in [Zotero](https://www.zotero.org/) faster
 | **Open Reference Online** | Select a reference in the PDF → **🔗 Open online** opens the publisher page (no more copy-paste into Google). | Zotero plugin (`.xpi`) | [open-reference-online-1.1.0.xpi](open-reference-online/dist/open-reference-online-1.1.0.xpi) |
 | **Find Journal Extension** *(part of Open Reference Online)* | For a conference paper (ICEM, ECCE, IAS, …), finds its extended journal version (e.g. IEEE Trans. Ind. Appl.) and opens it. | Same plugin | same file |
 | **Check Authors in My Library** | Right-click a paper → shows, for each author, whether you already have other papers by them in your library, in a note with clickable links to those papers. | Script for the [Actions & Tags](https://github.com/windingwind/zotero-actions-tags) plugin | [check-authors-in-library.js](check-authors-in-library/check-authors-in-library.js) |
-| **Cited By in My Library** | Right-click the paper you're reading → lists the papers **in your library** that cite it (e.g. to find the paper that criticised it), with links to each one and its PDF. | Zotero plugin (`.xpi`) | [cited-by-in-library-1.0.0.xpi](cited-by-in-library/dist/cited-by-in-library-1.0.0.xpi) |
+| **Cited By in My Library** | Right-click the paper you're reading → lists the papers **in your library** that cite it (e.g. to find the paper that criticised it), with links to each one and its PDF. | Zotero plugin (`.xpi`) | [cited-by-in-library-1.0.1.xpi](cited-by-in-library/dist/cited-by-in-library-1.0.1.xpi) |
 
 ---
 
@@ -73,14 +73,14 @@ The paper itself, trashed items, notes and attachments are not counted. Matching
 ## 3. Cited By in My Library (plugin)
 
 ### Install
-1. Download [`cited-by-in-library-1.0.0.xpi`](cited-by-in-library/dist/cited-by-in-library-1.0.0.xpi) (on the file page, click **Download raw file**).
+1. Download [`cited-by-in-library-1.0.1.xpi`](cited-by-in-library/dist/cited-by-in-library-1.0.1.xpi) (on the file page, click **Download raw file**).
 2. In Zotero: **Tools → Plugins → ⚙ → Install Plugin From File…** and choose the `.xpi`.
 
 ### Use
 - Right-click anywhere inside an open PDF → **Which papers in my library cite this?**
 - Right-click an item in your library → **Which papers in my library cite this?**
 
-A note called **"Cited by — in my library"** opens in its own window. It lists every paper in your library that cites this one, newest first, with:
+A note called **"Cited by — in my library"** opens in its own window. It lists every paper in your library that cites this one, in order of publishing year (oldest first), with:
 - a link that jumps to the item, and an **open PDF** link
 - how it was found: **citation data** and/or **found in PDF text**
 - how often the paper is cited in total (OpenAlex), and how many of those citing papers you have

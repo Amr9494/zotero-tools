@@ -1,5 +1,5 @@
 /*
- * Cited By in My Library — a small personal Zotero plugin (v1.0).
+ * Cited By in My Library — a small personal Zotero plugin (v1.0.1).
  *
  * Shows which papers in YOUR library cite the paper you are reading.
  * Two checks are combined:
@@ -9,7 +9,8 @@
  *      paper's title in their text (catches papers OpenAlex doesn't know).
  *
  * Results go into ONE standalone note "Cited by — in my library"
- * (overwritten on every check) that opens in its own window, with links
+ * (overwritten on every check) that opens in its own window, oldest first
+ * (in order of publishing year), with links
  * to each citing item and its PDF.
  *
  * Where you can use it:
@@ -227,7 +228,10 @@ async function citedByInLibrary(target) {
     const viaText = await citingByFullText(target, libItems);
 
     const all = [...new Set([...viaOA, ...viaText])];
-    all.sort((a, b) => (parseInt(b.getField("year")) || 0) - (parseInt(a.getField("year")) || 0));
+    // oldest first, in order of publishing year; items without a year go last
+    const yearOf = (it) => parseInt(it.getField("year")) || 9999;
+    all.sort((a, b) => yearOf(a) - yearOf(b) ||
+      String(a.getField("date")).localeCompare(String(b.getField("date"))));
 
     const esc = (x) => Zotero.Utilities.htmlSpecialChars(x || "");
     const prefix = Zotero.API.getLibraryPrefix(target.libraryID); // "library" or "groups/ID"
@@ -248,8 +252,9 @@ async function citedByInLibrary(target) {
           .filter(Boolean).join(" + ");
         const authors = it.getCreators().map((c) => c.lastName).filter(Boolean);
         const who = authors.length > 2 ? authors[0] + " et al." : authors.join(" & ");
-        return `<li><a href="zotero://select/${prefix}/items/${it.key}">${esc(it.getField("title"))}</a>` +
-          ` — ${esc(who)}, ${esc(it.getField("year") || "")}` +
+        return `<li><b>${esc(it.getField("year") || "n.d.")}</b> — ` +
+          `<a href="zotero://select/${prefix}/items/${it.key}">${esc(it.getField("title"))}</a>` +
+          ` — ${esc(who)}` +
           (pdf ? ` · <a href="zotero://open-pdf/${prefix}/items/${pdf.key}">open PDF</a>` : "") +
           ` <small>(${how})</small></li>`;
       }).join("") + "</ul>";
