@@ -67,4 +67,15 @@ The paper itself, trashed items, notes and attachments are not counted. Matching
 
 ---
 
+## Other plugins I use (not mine)
+
+Plugins by other developers that work well together with the tools above. Install them the same way: download the `.xpi` from the releases page, then **Tools → Plugins → ⚙ → Install Plugin From File…**
+
+| Plugin | What it does | Author | Link |
+|---|---|---|---|
+| **Better BibTeX** | Stable citation keys and automatic BibTeX/BibLaTeX export, for writing in LaTeX/Overleaf. | Emiliano Heyns (retorquere) | [GitHub](https://github.com/retorquere/zotero-better-bibtex) · [Docs](https://retorque.re/zotero-better-bibtex/) |
+| **Citation Counts** | Fetches citation counts (Crossref, Semantic Scholar, INSPIRE-HEP) and adds a sortable "Citation Counts" column. | Lars (FrLars21), based on Erik Schnetter's original | [GitHub](https://github.com/FrLars21/ZoteroCitationCountsManager) |
+
+---
+
 Author: Amr A. Abbas
