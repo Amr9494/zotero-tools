@@ -6,7 +6,7 @@ Small tools that make reading papers in [Zotero](https://www.zotero.org/) faster
 |---|---|---|---|
 | **Open Reference Online** | Select a reference in the PDF → **🔗 Open online** opens the publisher page (no more copy-paste into Google). | Zotero plugin (`.xpi`) | [open-reference-online-1.1.0.xpi](open-reference-online/dist/open-reference-online-1.1.0.xpi) |
 | **Find Journal Extension** *(part of Open Reference Online)* | For a conference paper (ICEM, ECCE, IAS, …), finds its extended journal version (e.g. IEEE Trans. Ind. Appl.) and opens it. | Same plugin | same file |
-| **Check Authors in My Library** | Right-click a paper → shows, for each author, whether you already have other papers by them in your library. | Script for the [Actions & Tags](https://github.com/windingwind/zotero-actions-tags) plugin | [check-authors-in-library.js](check-authors-in-library/check-authors-in-library.js) |
+| **Check Authors in My Library** | Right-click a paper → shows, for each author, whether you already have other papers by them in your library, in a note with clickable links to those papers. | Script for the [Actions & Tags](https://github.com/windingwind/zotero-actions-tags) plugin | [check-authors-in-library.js](check-authors-in-library/check-authors-in-library.js) |
 
 ---
 
@@ -59,9 +59,11 @@ The plugin only contacts `api.crossref.org` and `api.openalex.org`, and only sen
 3. Paste the contents of [`check-authors-in-library.js`](check-authors-in-library/check-authors-in-library.js) into the **Data** box and save.
 
 ### Use
-Right-click a paper → **Check authors in my library**. A popup lists each author:
-- **✓ Name (n)** with the titles of your other items by that author
+Right-click a paper → **Check authors in my library**. A note called **"Authors in my library"** opens in its own window and lists each author:
+- **✓ Name (n)** with the titles of your other items by that author. Click a title to jump to that item in your library.
 - **✗ Name** if you have nothing else by them
+
+The note also says which paper was checked. There is only one such note per library: each check overwrites it, so your library doesn't fill up with result notes.
 
 The paper itself, trashed items, notes and attachments are not counted. Matching uses surname + first initial, so very common surnames may give false matches.
 
