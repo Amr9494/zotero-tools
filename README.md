@@ -7,6 +7,7 @@ Small tools that make reading papers in [Zotero](https://www.zotero.org/) faster
 | **Open Reference Online** | Select a reference in the PDF → **🔗 Open online** opens the publisher page (no more copy-paste into Google). | Zotero plugin (`.xpi`) | [open-reference-online-1.1.0.xpi](open-reference-online/dist/open-reference-online-1.1.0.xpi) |
 | **Find Journal Extension** *(part of Open Reference Online)* | For a conference paper (ICEM, ECCE, IAS, …), finds its extended journal version (e.g. IEEE Trans. Ind. Appl.) and opens it. | Same plugin | same file |
 | **Check Authors in My Library** | Right-click a paper → shows, for each author, whether you already have other papers by them in your library, in a note with clickable links to those papers. | Script for the [Actions & Tags](https://github.com/windingwind/zotero-actions-tags) plugin | [check-authors-in-library.js](check-authors-in-library/check-authors-in-library.js) |
+| **Cited By in My Library** | Right-click the paper you're reading → lists the papers **in your library** that cite it (e.g. to find the paper that criticised it), with links to each one and its PDF. | Zotero plugin (`.xpi`) | [cited-by-in-library-1.0.0.xpi](cited-by-in-library/dist/cited-by-in-library-1.0.0.xpi) |
 
 ---
 
@@ -66,6 +67,39 @@ Right-click a paper → **Check authors in my library**. A note called **"Author
 The note also says which paper was checked. There is only one such note per library: each check overwrites it, so your library doesn't fill up with result notes.
 
 The paper itself, trashed items, notes and attachments are not counted. Matching uses surname + first initial, so very common surnames may give false matches.
+
+---
+
+## 3. Cited By in My Library (plugin)
+
+### Install
+1. Download [`cited-by-in-library-1.0.0.xpi`](cited-by-in-library/dist/cited-by-in-library-1.0.0.xpi) (on the file page, click **Download raw file**).
+2. In Zotero: **Tools → Plugins → ⚙ → Install Plugin From File…** and choose the `.xpi`.
+
+### Use
+- Right-click anywhere inside an open PDF → **Which papers in my library cite this?**
+- Right-click an item in your library → **Which papers in my library cite this?**
+
+A note called **"Cited by — in my library"** opens in its own window. It lists every paper in your library that cites this one, newest first, with:
+- a link that jumps to the item, and an **open PDF** link
+- how it was found: **citation data** and/or **found in PDF text**
+- how often the paper is cited in total (OpenAlex), and how many of those citing papers you have
+
+There is only one such note per library: each check overwrites it.
+
+To find *where* the paper is cited, open the citing PDF and search (Ctrl+F / Cmd+F) for the first author's surname.
+
+### How it works
+Two checks are combined:
+1. **Citation data** — asks [OpenAlex](https://openalex.org/) which of your library items (matched by DOI) list this paper in their references.
+2. **Your PDFs** — looks for this paper's title in the text of the PDFs in your library (Zotero's full-text index). This also catches papers without a DOI or not in OpenAlex, such as theses.
+
+### Limits
+- Check 1 only covers library items that have a DOI.
+- Check 2 only covers PDFs Zotero has indexed (normally all of them) and only finds the citation if the title is written out in the reference list. Very short titles (under ~15 letters) are skipped.
+
+### Privacy
+Only contacts `api.openalex.org`, sending the paper's DOI/title and the DOIs of items in your library. The PDF check runs entirely on your computer.
 
 ---
 

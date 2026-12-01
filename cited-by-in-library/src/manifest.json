@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "Cited By in My Library",
+  "version": "1.0.0",
+  "description": "Shows which papers in your Zotero library cite the paper you are reading.",
+  "author": "Amr A. Abbas",
+  "homepage_url": "https://github.com/Amr9494/zotero-tools",
+  "applications": {
+    "zotero": {
+      "id": "cited-by-in-library@amr.local",
+      "update_url": "https://raw.githubusercontent.com/Amr9494/zotero-tools/main/cited-by-in-library/updates.json",
+      "strict_min_version": "6.999",
+      "strict_max_version": "10.*"
+    }
+  }
+}
