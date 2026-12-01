@@ -1,0 +1,17 @@
+{
+  "addons": {
+    "open-reference-online@amr.local": {
+      "updates": [
+        {
+          "version": "1.1.0",
+          "update_link": "https://github.com/Amr9494/zotero-tools/raw/main/open-reference-online/dist/open-reference-online-1.1.0.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "6.999"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

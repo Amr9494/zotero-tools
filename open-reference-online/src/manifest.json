@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "Open Reference Online",
+  "version": "1.1.0",
+  "description": "Open references online with one click, and find the journal extension of conference papers.",
+  "author": "Amr A. Abbas",
+  "applications": {
+    "zotero": {
+      "id": "open-reference-online@amr.local",
+      "update_url": "https://raw.githubusercontent.com/Amr9494/zotero-tools/main/open-reference-online/updates.json",
+      "strict_min_version": "6.999",
+      "strict_max_version": "10.*"
+    }
+  },
+  "homepage_url": "https://github.com/Amr9494/zotero-tools"
+}
