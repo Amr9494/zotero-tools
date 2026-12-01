@@ -1,0 +1,70 @@
+# Zotero Tools
+
+Small tools that make reading papers in [Zotero](https://www.zotero.org/) faster.
+
+| Tool | What it does | Type | Download |
+|---|---|---|---|
+| **Open Reference Online** | Select a reference in the PDF → **🔗 Open online** opens the publisher page (no more copy-paste into Google). | Zotero plugin (`.xpi`) | [open-reference-online-1.1.0.xpi](open-reference-online/dist/open-reference-online-1.1.0.xpi) |
+| **Find Journal Extension** *(part of Open Reference Online)* | For a conference paper (ICEM, ECCE, IAS, …), finds its extended journal version (e.g. IEEE Trans. Ind. Appl.) and opens it. | Same plugin | same file |
+| **Check Authors in My Library** | Right-click a paper → shows, for each author, whether you already have other papers by them in your library. | Script for the [Actions & Tags](https://github.com/windingwind/zotero-actions-tags) plugin | [check-authors-in-library.js](check-authors-in-library/check-authors-in-library.js) |
+
+---
+
+## 1. Open Reference Online (plugin)
+
+### Install
+1. Download [`open-reference-online-1.1.0.xpi`](open-reference-online/dist/open-reference-online-1.1.0.xpi) (on the file page, click **Download raw file**).
+2. In Zotero: **Tools → Plugins → ⚙ → Install Plugin From File…** and choose the `.xpi`.
+
+Requires Zotero 7 or newer. No admin rights needed. Installed copies update automatically when a new version is pushed here.
+
+### Use
+
+**Open a reference online**
+Select a reference in the reference list of a PDF (the title alone is enough) → click **🔗 Open online**.
+- If the text contains a DOI, it opens that DOI.
+- Otherwise it asks [Crossref](https://www.crossref.org/) for the best match and opens it only if the title really matches what you selected.
+- If no confident match is found, it opens a Google Scholar search.
+
+**Find the journal extension of a conference paper**
+- Right-click anywhere inside an open PDF → **Find journal extension of this paper**
+- Right-click an item in your library → **Find journal extension**
+- Select a reference in a PDF → **📄 Journal version?**
+
+It searches [OpenAlex](https://openalex.org/) for journal articles that share authors with the conference paper, have a similar title, and cite it. Results are labelled:
+- **★ Likely extension** — same authors and almost the same title
+- **Related follow-up** — same authors and topic, different title (may be an extension or just later work)
+
+Choose one to open its publisher page.
+
+### Limits
+- A journal paper published very recently may not be in OpenAlex yet.
+- If the journal version has a very different title, it only appears as a "Related follow-up".
+- References without a DOI (theses, some national journals) fall back to a Google Scholar search.
+
+### Privacy
+The plugin only contacts `api.crossref.org` and `api.openalex.org`, and only sends a DOI, a title, or the text you selected.
+
+---
+
+## 2. Check Authors in My Library (Actions & Tags script)
+
+### Setup (once)
+1. Install the free **Actions & Tags** plugin: download the latest `.xpi` from its [releases page](https://github.com/windingwind/zotero-actions-tags/releases), then **Tools → Plugins → ⚙ → Install Plugin From File…**
+2. Go to **Settings → Actions & Tags**, click **+** and set:
+   - **Name:** `Check authors in my library`
+   - **Operation:** Script
+   - **Menu Label:** `Check authors in my library`
+   - **Show in Menu:** Item
+3. Paste the contents of [`check-authors-in-library.js`](check-authors-in-library/check-authors-in-library.js) into the **Data** box and save.
+
+### Use
+Right-click a paper → **Check authors in my library**. A popup lists each author:
+- **✓ Name (n)** with the titles of your other items by that author
+- **✗ Name** if you have nothing else by them
+
+The paper itself, trashed items, notes and attachments are not counted. Matching uses surname + first initial, so very common surnames may give false matches.
+
+---
+
+Author: Amr A. Abbas
